@@ -1,5 +1,5 @@
 'use strict';
-// Menú de inicio, ajustes (pausa), historia y tutorial. Se carga DESPUÉS de music.js.
+
 S.cfg=Object.assign({mus:.8,sfx:1,bs:1,bo:.85,lefty:0,vib:1,intro:0},S.cfg||{});
 const mShow=h=>{$('#ui').innerHTML=h};
 const STORY=[
@@ -37,10 +37,10 @@ $('#ui').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b
   pv:()=>mPager(PG.pages,PG.done,PG.i-1),nx:()=>PG.i>=PG.pages.length-1?PG.done():mPager(PG.pages,PG.done,PG.i+1)};
  if(A[m])A[m]()});
 $('#ui').addEventListener('input',e=>{const k=e.target.dataset&&e.target.dataset.k;if(!k)return;S.cfg[k]=e.target.type=='checkbox'?(e.target.checked?1:0):+e.target.value;mApply();save();if(k=='sfx')sfx(600,.08,'triangle')});
-// efectos con volumen ajustable
+
 sfx=function(f,d,t){const v=.05*S.cfg.sfx;if(S.mute||v<.001)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g2=ac.createGain(),n=ac.currentTime;o.type=t||'sine';o.frequency.value=f;g2.gain.setValueAtTime(v,n);g2.gain.exponentialRampToValueAtTime(.001,n+d);o.connect(g2);g2.connect(ac.destination);o.start();o.stop(n+d)}catch(e){}};
 if(navigator.vibrate){const vb=navigator.vibrate.bind(navigator);navigator.vibrate=x=>S.cfg.vib?vb(x):0}
-// enganches con el juego
+
 pause=function(on){if(!G||G.over)return;G.pause=on;G.held={};if(on)mPause();else mShow('');Music.duck(on)};
 {const _h=hub,_s=start,_e=end;
  hub=function(t){_h(t);const tp=$('#ui .top');if(tp)tp.insertAdjacentHTML('beforeend','<button data-m="sethub">⚙</button><button data-m="title">⌂</button>')};
