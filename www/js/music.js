@@ -30,7 +30,7 @@ const Music=(()=>{
    if(boss&&st%4==2)tone(t,F(r+24+ch[2]),sd*.8,'square',.03);
    if(st%4==0)kick(t);if(st%4==2)hat(t,.12,.12,1800);hat(t,.03,boss?.06:.045,7000);
   }}
- function tick(){if(!ctx||!cur)return;mg.gain.setTargetAtTime(S.mute?0:.5*vol,ctx.currentTime,.05);
+ function tick(){if(!ctx||!cur)return;mg.gain.setTargetAtTime(S.mute?0:.5*vol*(S.cfg?S.cfg.mus:1),ctx.currentTime,.05);
   let n=0;while(next<ctx.currentTime+.25&&n++<8){note(next,cur,step++);next+=60/TR[cur].bpm/2}}
  function init(){if(ctx)return true;try{const A=window.AudioContext||window.webkitAudioContext;ac=ac||new A();ctx=ac;mg=ctx.createGain();mg.gain.value=.5;mg.connect(ctx.destination);
   nb=ctx.createBuffer(1,ctx.sampleRate,ctx.sampleRate);const d=nb.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;setInterval(tick,100);return true}catch(e){return false}}
@@ -50,4 +50,3 @@ function unlockAll(){Music.unlock();if(fsDone)return;fsDone=true;try{const d=doc
  if(r&&r.then)r.then(()=>screen.orientation&&screen.orientation.lock&&screen.orientation.lock('landscape')).catch(()=>{})}catch(e){}}
 ['pointerup','click','keydown'].forEach(t=>addEventListener(t,unlockAll,true));
 document.addEventListener('visibilitychange',()=>{if(!ac)return;document.hidden?ac.suspend():ac.resume()});
-Music.play('hub');
