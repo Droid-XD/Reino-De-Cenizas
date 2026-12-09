@@ -59,3 +59,26 @@ nav button.on{color:var(--gd);background:var(--pn)}
  .btn{padding:8px 12px}
  #bAtk{width:80px;height:80px}
 }
+
+/* ===== v3: título, ajustes, historia, controles ajustables, HUD pulido ===== */
+#ctl button{opacity:var(--bo,.85);background:radial-gradient(circle at 35% 30%,#5b3fa8,#241a4a);box-shadow:0 0 14px #000a,inset 0 2px 4px #ffffff40}
+#bAtk,#bDodge,#bSkill{transform:scale(var(--bs,1));transform-origin:100% 100%}
+#ctl.lefty #bAtk{right:auto;left:calc(env(safe-area-inset-left) + 18px);transform-origin:0 100%}
+#ctl.lefty #bDodge{right:auto;left:122px;transform-origin:0 100%}
+#ctl.lefty #bSkill{right:auto;left:26px;transform-origin:0 100%}
+.bar{border-color:#f2b94b99;box-shadow:0 0 6px #0008}
+.bar::after{content:'';position:absolute;inset:0 0 55% 0;background:linear-gradient(#ffffff40,#ffffff00);pointer-events:none}
+#bb{border-color:#ff9a3d;box-shadow:0 0 10px #ff6a2a88}
+.title{height:100%;display:flex;align-items:center;justify-content:space-evenly;gap:16px;padding:env(safe-area-inset-top) 24px env(safe-area-inset-bottom);background:linear-gradient(90deg,#14101f99,#14101f22)}
+.tt h1{font-size:clamp(30px,8vw,56px);margin:0;line-height:1;color:var(--gd);font-weight:normal;letter-spacing:1px;text-shadow:0 0 20px #ff8a3d99,0 3px 0 #5a3000}
+.tt p{margin:8px 0 0;color:#e0cfff;font-style:italic}
+.menu{display:flex;flex-direction:column;gap:7px;width:min(270px,46vw)}.menu .btn{padding:10px;font-size:16px}
+.set{display:grid;grid-template-columns:1fr 1fr;gap:4px 18px;width:100%;max-width:580px;text-align:left}
+.set label{display:flex;flex-direction:column;font-size:13px;color:var(--mu)}
+.set input[type=range]{touch-action:pan-x;width:100%;accent-color:var(--gd);height:26px}
+.set .sw{flex-direction:row;align-items:center;justify-content:space-between;gap:8px}
+.set input[type=checkbox]{width:24px;height:24px;accent-color:var(--gd)}
+.pg{max-width:540px;width:100%}.art{font-size:50px;line-height:1.1}.pg h1{font-size:24px}.pg p{font-size:17px;line-height:1.4;margin:6px 0}
+.modal.tr{background:#0b0816b8}.story{width:100%;margin:0;font-style:italic;color:#e0cfff;max-width:520px}
+.btn[disabled]{opacity:.35}
+@media (max-width:640px) and (orientation:portrait){.title{flex-direction:column}.set{grid-template-columns:1fr}}
