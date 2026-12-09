@@ -105,7 +105,7 @@ function draw(){if(!G){g.fillStyle='#14101f';g.fillRect(0,0,W,H);return}
 let last=0;function loop(t){requestAnimationFrame(loop);const dt=Math.min(.05,(t-last)/1000||0);last=t;if(live())update(dt);draw()}
 // ---------- controles ----------
 let jp=null,jo=null;
-cv.addEventListener('pointerdown',e=>{if(!live()||jp!==null||e.clientX>W*.6)return;jp=e.pointerId;jo={x:e.clientX,y:e.clientY,cx:e.clientX,cy:e.clientY};try{cv.setPointerCapture(jp)}catch(x){}});
+cv.addEventListener('pointerdown',e=>{if(!live()||jp!==null||(S.cfg&&S.cfg.lefty?e.clientX<W*.4:e.clientX>W*.6))return;jp=e.pointerId;jo={x:e.clientX,y:e.clientY,cx:e.clientX,cy:e.clientY};try{cv.setPointerCapture(jp)}catch(x){}});
 cv.addEventListener('pointermove',e=>{if(e.pointerId!==jp||!G)return;const dx=e.clientX-jo.x,dy=e.clientY-jo.y,l=Math.hypot(dx,dy),m=Math.min(l,50);G.mx=l>8?dx/l*m/50:0;G.my=l>8?dy/l*m/50:0;jo.cx=jo.x+(l?dx/l*m:0);jo.cy=jo.y+(l?dy/l*m:0)});
 const rel=e=>{if(e.pointerId===jp){jp=null;jo=null;if(G)G.mx=G.my=0}};cv.addEventListener('pointerup',rel);cv.addEventListener('pointercancel',rel);
 function btn(id,dn,up){const b=$(id);b.addEventListener('pointerdown',e=>{e.preventDefault();dn()});if(up)['pointerup','pointerleave','pointercancel'].forEach(t=>b.addEventListener(t,up))}
