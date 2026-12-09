@@ -1,0 +1,7 @@
+{
+  "appId": "com.reinodecenizas.game",
+  "appName": "Reino de Cenizas",
+  "webDir": "www",
+  "backgroundColor": "#14101f",
+  "android": { "allowMixedContent": false }
+}
